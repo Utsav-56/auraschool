@@ -1,6 +1,10 @@
+// ignore_for_file: avoid_print
+
 import 'package:get/get.dart';
 import '../app_utils/notifier.dart';
 import 'package:flutter/widgets.dart' show Widget;
+
+export 'package:auraschool/app_configs/app_routes.dart';
 
 class AppPages {
   // Map to store the routes and their corresponding widgets
@@ -25,6 +29,8 @@ class SlutRouter {
   static bool _registered = false;
   static List<GetPage> get pages => AppPages.pages;
 
+  static Function()? onRouteChangedCallback;
+
   static void init() {
     if (!_registered) {
       throw Exception(
@@ -33,6 +39,10 @@ class SlutRouter {
     }
 
     AppPages.generatePages();
+  }
+
+  static void setOnRouteChangedCallback(Function() callback) {
+    onRouteChangedCallback = callback;
   }
 
   static void registerRoutes(Map<String, Widget> routesMap) {
@@ -57,7 +67,14 @@ class SlutRouter {
       return Get.toNamed<T>("/");
     }
 
-    return Get.toNamed<T>(routeName, arguments: arguments);
+    try {
+      var result = Get.toNamed<T>(routeName, arguments: arguments);
+      onRouteChangedCallback?.call();
+      return result;
+    } on Exception catch (e) {
+      print(e);
+      return null;
+    }
   }
 
   static void off(String routeName, {dynamic arguments}) {

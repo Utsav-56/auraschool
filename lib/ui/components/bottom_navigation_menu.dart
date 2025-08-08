@@ -17,7 +17,7 @@ class MyBottomNavItemModel {
   });
 }
 
-class BottomNavController {
+class NavController {
   static final List<MyBottomNavItemModel> navItems = [
     MyBottomNavItemModel(
       title: 'Home',
@@ -38,17 +38,18 @@ class BottomNavController {
 
   static var currentIndex = 0.obs;
 
+  static void setCurrentIndex(int index) => currentIndex.value = index;
+
+  static int getRoutesIndex(String routeName) {
+    return navItems.indexWhere((element) => element.routeName == routeName);
+  }
+
   static void onItemClicked(int index) {
     print("$index clicked in Bottom nav bar");
     currentIndex.value = index;
     SlutRouter.to(getRouteOf(index));
   }
 
-  /// Returns the route name associated with the given index from the list of
-  /// BottomNavigationBar items.
-  ///
-  /// Throws a RangeError if the given index is out of range.
-  ///
   static String getRouteOf(int index) {
     if (index > navItems.length - 1) {
       throw RangeError(
@@ -109,12 +110,12 @@ class MyBottomNavBar extends StatefulWidget {
 }
 
 class _MyBottomNavBarState extends State<MyBottomNavBar> {
-  int currentIndex = BottomNavController.currentIndex.value;
+  int currentIndex = NavController.currentIndex.value;
 
   @override
   void initState() {
     super.initState();
-    BottomNavController.currentIndex.listen((value) {
+    NavController.currentIndex.listen((value) {
       setState(() {
         currentIndex = value;
       });
@@ -125,7 +126,7 @@ class _MyBottomNavBarState extends State<MyBottomNavBar> {
     setState(() {
       currentIndex = index;
     });
-    BottomNavController.onItemClicked(index);
+    NavController.onItemClicked(index);
   }
 
   @override
@@ -134,7 +135,7 @@ class _MyBottomNavBarState extends State<MyBottomNavBar> {
       elevation: 2,
       currentIndex: currentIndex,
       onTap: handleClick,
-      items: BottomNavController.getItems(),
+      items: NavController.getItems(),
     );
   }
 }

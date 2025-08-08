@@ -2,6 +2,7 @@ import 'package:auraschool/app_configs/app_routes.dart';
 import 'package:auraschool/app_configs/consts.dart';
 import 'package:auraschool/routes/app_router.dart';
 import 'package:auraschool/themes/apptheme.dart';
+import 'package:auraschool/ui/components/bottom_navigation_menu.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -16,6 +17,11 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     // Slut router is a custom made router library
     SlutRouter.registerRoutes(AppRoutes.routesMap);
+    SlutRouter.setOnRouteChangedCallback(() {
+      var currentRoute = Get.currentRoute;
+
+      NavController.setCurrentIndex(NavController.getRoutesIndex(currentRoute));
+    });
 
     SlutRouter.init();
 

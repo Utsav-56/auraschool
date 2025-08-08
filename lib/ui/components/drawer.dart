@@ -10,7 +10,7 @@ class DrawerController {
         currentAccountPicture: CircleAvatar(child: Icon(Icons.person)),
       ),
     ],
-    "body": [BottomNavController.getDrawerItems()],
+    "body": [NavController.getDrawerItems()],
     "footer": [
       ListTile(
         leading: Icon(Icons.logout),
