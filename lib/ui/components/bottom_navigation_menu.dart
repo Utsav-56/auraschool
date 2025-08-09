@@ -25,9 +25,9 @@ class NavController {
       routeName: AppRoutes.HOME,
     ),
     MyBottomNavItemModel(
-      title: 'Business',
-      icon: const Icon(Icons.business),
-      routeName: AppRoutes.HOME,
+      title: 'Notice',
+      icon: const Icon(Icons.notifications_active),
+      routeName: AppRoutes.NOTICE,
     ),
     MyBottomNavItemModel(
       title: 'School',

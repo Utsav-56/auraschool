@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart' show IconData, VoidCallback;
 import 'package:font_awesome_flutter/font_awesome_flutter.dart'
     show FontAwesomeIcons;
+import 'package:get/get.dart';
+import 'package:auraschool/app_configs/app_routes.dart';
 
 class MenuItems {
   final IconData icon;
@@ -23,7 +25,7 @@ class MenuItems {
     MenuItems(
       icon: FontAwesomeIcons.graduationCap,
       label: "Academic Details",
-      onClick: () => print("Academic Details clicked"),
+      onClick: () => Get.toNamed(AppRoutes.ACADEMIC_DETAILS),
     ),
     MenuItems(
       icon: FontAwesomeIcons.stickyNote,
@@ -32,8 +34,8 @@ class MenuItems {
     ),
     MenuItems(
       icon: FontAwesomeIcons.calendar,
-      label: "Attendance",
-      onClick: () => print("Attendance clicked"),
+      label: "Calendar",
+      onClick: () => Get.toNamed(AppRoutes.CALENDAR),
     ),
     MenuItems(
       icon: FontAwesomeIcons.fileLines,

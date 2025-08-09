@@ -1,8 +1,19 @@
 import 'package:auraschool/pages/home_page.dart';
+import 'package:auraschool/pages/notice_page.dart' show NoticePage;
+import 'package:auraschool/pages/calendar_page.dart';
+import 'package:auraschool/pages/academic_details_page.dart';
 import 'package:flutter/material.dart';
 
 class AppRoutes {
   static const String HOME = "/home";
+  static const String NOTICE = "/notice";
+  static const String CALENDAR = "/calendar";
+  static const String ACADEMIC_DETAILS = "/academic-details";
 
-  static Map<String, Widget> routesMap = {HOME: HomePage()};
+  static Map<String, Widget> routesMap = {
+    HOME: HomePage(),
+    NOTICE: NoticePage(),
+    CALENDAR: CalendarPage(),
+    ACADEMIC_DETAILS: AcademicDetailsPage(),
+  };
 }
