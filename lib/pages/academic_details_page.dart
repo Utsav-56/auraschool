@@ -173,10 +173,7 @@ class _AcademicDetailsPageState extends State<AcademicDetailsPage>
                 ),
                 Text(
                   'Academic Progress & Performance',
-                  style: TextStyle(
-                    color: WHITE_COLOR,
-                    fontSize: 14,
-                  ),
+                  style: TextStyle(color: WHITE_COLOR, fontSize: 14),
                 ),
               ],
             ),
@@ -206,7 +203,10 @@ class _AcademicDetailsPageState extends State<AcademicDetailsPage>
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 300),
                 margin: const EdgeInsets.symmetric(horizontal: 4),
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 8,
+                ),
                 decoration: BoxDecoration(
                   color: isSelected ? Colors.deepPurple : WHITE_COLOR,
                   borderRadius: BorderRadius.circular(20),
@@ -228,7 +228,9 @@ class _AcademicDetailsPageState extends State<AcademicDetailsPage>
                     academicYears[index].year,
                     style: TextStyle(
                       color: isSelected ? WHITE_COLOR : Colors.grey[700],
-                      fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                      fontWeight: isSelected
+                          ? FontWeight.bold
+                          : FontWeight.normal,
                       fontSize: 12,
                     ),
                   ),
@@ -243,7 +245,7 @@ class _AcademicDetailsPageState extends State<AcademicDetailsPage>
 
   Widget _buildAcademicInfoCard() {
     final currentYear = academicYears[selectedYearIndex];
-    
+
     return FadeInUp(
       duration: const Duration(milliseconds: 600),
       child: Container(
@@ -266,24 +268,48 @@ class _AcademicDetailsPageState extends State<AcademicDetailsPage>
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                _buildInfoItem('Year', currentYear.year, FontAwesomeIcons.calendar),
-                _buildInfoItem('Roll No.', currentYear.rollNo, FontAwesomeIcons.idCard),
+                _buildInfoItem(
+                  'Year',
+                  currentYear.year,
+                  FontAwesomeIcons.calendar,
+                ),
+                _buildInfoItem(
+                  'Roll No.',
+                  currentYear.rollNo,
+                  FontAwesomeIcons.idCard,
+                ),
               ],
             ),
             const SizedBox(height: 16),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                _buildInfoItem('Class', currentYear.className, FontAwesomeIcons.school),
-                _buildInfoItem('Scholarship', currentYear.scholarship, FontAwesomeIcons.award),
+                _buildInfoItem(
+                  'Class',
+                  currentYear.className,
+                  FontAwesomeIcons.school,
+                ),
+                _buildInfoItem(
+                  'Scholarship',
+                  currentYear.scholarship,
+                  FontAwesomeIcons.award,
+                ),
               ],
             ),
             const SizedBox(height: 16),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                _buildInfoItem('Section', currentYear.section, FontAwesomeIcons.users),
-                _buildInfoItem('Primary Contact', currentYear.primaryContact, FontAwesomeIcons.phone),
+                _buildInfoItem(
+                  'Section',
+                  currentYear.section,
+                  FontAwesomeIcons.users,
+                ),
+                _buildInfoItem(
+                  'Primary Contact',
+                  currentYear.primaryContact,
+                  FontAwesomeIcons.phone,
+                ),
               ],
             ),
           ],
@@ -336,7 +362,7 @@ class _AcademicDetailsPageState extends State<AcademicDetailsPage>
 
   Widget _buildPerformanceChart() {
     final currentYear = academicYears[selectedYearIndex];
-    
+
     return SlideInUp(
       duration: const Duration(milliseconds: 700),
       child: Container(
@@ -407,7 +433,9 @@ class _AcademicDetailsPageState extends State<AcademicDetailsPage>
                             return Padding(
                               padding: const EdgeInsets.only(top: 8),
                               child: Text(
-                                currentYear.subjects[value.toInt()].name.split(' ').first,
+                                currentYear.subjects[value.toInt()].name
+                                    .split(' ')
+                                    .first,
                                 style: const TextStyle(fontSize: 10),
                               ),
                             );
@@ -428,8 +456,12 @@ class _AcademicDetailsPageState extends State<AcademicDetailsPage>
                         },
                       ),
                     ),
-                    topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                    rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                    topTitles: const AxisTitles(
+                      sideTitles: SideTitles(showTitles: false),
+                    ),
+                    rightTitles: const AxisTitles(
+                      sideTitles: SideTitles(showTitles: false),
+                    ),
                   ),
                   borderData: FlBorderData(show: false),
                   barGroups: currentYear.subjects.asMap().entries.map((entry) {
@@ -459,7 +491,13 @@ class _AcademicDetailsPageState extends State<AcademicDetailsPage>
     );
   }
 
-  Widget _buildMetricCard(String title, String value, String suffix, Color color, IconData icon) {
+  Widget _buildMetricCard(
+    String title,
+    String value,
+    String suffix,
+    Color color,
+    IconData icon,
+  ) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -484,10 +522,7 @@ class _AcademicDetailsPageState extends State<AcademicDetailsPage>
                 ),
                 TextSpan(
                   text: suffix,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: color.withOpacity(0.7),
-                  ),
+                  style: TextStyle(fontSize: 14, color: color.withOpacity(0.7)),
                 ),
               ],
             ),
@@ -508,7 +543,7 @@ class _AcademicDetailsPageState extends State<AcademicDetailsPage>
 
   Widget _buildSubjectsGrid() {
     final currentYear = academicYears[selectedYearIndex];
-    
+
     return SlideInUp(
       duration: const Duration(milliseconds: 800),
       child: Container(
@@ -587,7 +622,11 @@ class _AcademicDetailsPageState extends State<AcademicDetailsPage>
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            const FaIcon(FontAwesomeIcons.star, size: 12, color: Colors.orange),
+                            const FaIcon(
+                              FontAwesomeIcons.star,
+                              size: 12,
+                              color: Colors.orange,
+                            ),
                             const SizedBox(width: 4),
                             Text(
                               '${subject.credits} Credits',

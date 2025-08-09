@@ -29,14 +29,20 @@ class _CalendarPageState extends State<CalendarPage>
     DateTime(2025, 8, 2): [
       CalendarEvent('Summer Vacation', EventType.vacation, 22),
     ],
-    DateTime(2025, 8, 3): [
-      CalendarEvent('Saturday', EventType.weekend, 21),
-    ],
+    DateTime(2025, 8, 3): [CalendarEvent('Saturday', EventType.weekend, 21)],
     DateTime(2025, 8, 4): [
-      CalendarEvent('School Reopens after Summer Break', EventType.important, 20),
+      CalendarEvent(
+        'School Reopens after Summer Break',
+        EventType.important,
+        20,
+      ),
     ],
     DateTime(2025, 8, 8): [
-      CalendarEvent('English Poetry Writing I - V and VI - X', EventType.academic, 16),
+      CalendarEvent(
+        'English Poetry Writing I - V and VI - X',
+        EventType.academic,
+        16,
+      ),
     ],
     DateTime(2025, 8, 15): [
       CalendarEvent('Independence Day', EventType.holiday, 9),
@@ -197,7 +203,10 @@ class _CalendarPageState extends State<CalendarPage>
             formatButtonVisible: false,
             titleCentered: true,
             leftChevronIcon: Icon(Icons.chevron_left, color: Colors.blueAccent),
-            rightChevronIcon: Icon(Icons.chevron_right, color: Colors.blueAccent),
+            rightChevronIcon: Icon(
+              Icons.chevron_right,
+              color: Colors.blueAccent,
+            ),
             titleTextStyle: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
@@ -229,7 +238,7 @@ class _CalendarPageState extends State<CalendarPage>
 
   Widget _buildEventsList() {
     final events = _getEventsForDay(_selectedDay ?? _focusedDay);
-    
+
     return Expanded(
       child: FadeInUp(
         duration: const Duration(milliseconds: 700),
@@ -302,10 +311,7 @@ class _CalendarPageState extends State<CalendarPage>
         color: WHITE_COLOR,
         borderRadius: BorderRadius.circular(12),
         border: Border(
-          left: BorderSide(
-            width: 4,
-            color: _getEventColor(event.type),
-          ),
+          left: BorderSide(width: 4, color: _getEventColor(event.type)),
         ),
         boxShadow: [
           BoxShadow(
@@ -334,17 +340,11 @@ class _CalendarPageState extends State<CalendarPage>
         ),
         title: Text(
           event.title,
-          style: const TextStyle(
-            fontWeight: FontWeight.w600,
-            fontSize: 16,
-          ),
+          style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
         ),
         subtitle: Text(
           '${event.daysAgo} day(s) ago',
-          style: TextStyle(
-            color: Colors.grey[600],
-            fontSize: 12,
-          ),
+          style: TextStyle(color: Colors.grey[600], fontSize: 12),
         ),
         trailing: FaIcon(
           _getEventIcon(event.type),
@@ -398,11 +398,4 @@ class CalendarEvent {
   CalendarEvent(this.title, this.type, this.daysAgo);
 }
 
-enum EventType {
-  vacation,
-  weekend,
-  important,
-  academic,
-  holiday,
-  meeting,
-}
+enum EventType { vacation, weekend, important, academic, holiday, meeting }
