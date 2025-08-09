@@ -29,10 +29,16 @@ class NavController {
       icon: const Icon(Icons.notifications_active),
       routeName: AppRoutes.NOTICE,
     ),
+
+    // MyBottomNavItemModel(
+    //   title: "Calender",
+    //   icon: const Icon(Icons.calendar_month),
+    //   routeName: AppRoutes.CALENDAR,
+    // ),
     MyBottomNavItemModel(
-      title: 'School',
-      icon: const Icon(Icons.school),
-      routeName: AppRoutes.HOME,
+      title: 'Profile',
+      icon: const Icon(Icons.person),
+      routeName: AppRoutes.PROFILE,
     ),
   ];
 

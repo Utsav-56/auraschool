@@ -87,5 +87,10 @@ class MenuItems {
       label: "Homework",
       onClick: () => print("Homework clicked"),
     ),
+    MenuItems(
+      icon: FontAwesomeIcons.userGraduate,
+      label: "My Profile",
+      onClick: () => Get.toNamed(AppRoutes.PROFILE),
+    ),
   ];
 }
