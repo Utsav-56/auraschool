@@ -15,7 +15,7 @@ class MenuItems {
     MenuItems(
       icon: FontAwesomeIcons.moneyBill,
       label: "Transactions",
-      onClick: () => print("Transactions clicked"),
+      onClick: () => Get.toNamed(AppRoutes.TRANSACTIONS),
     ),
     MenuItems(
       icon: FontAwesomeIcons.bus,

@@ -30,7 +30,7 @@ class MyApp extends StatelessWidget {
       theme: AppTheme.darkTheme,
       debugShowCheckedModeBanner: false,
       getPages: SlutRouter.pages,
-      initialRoute: AppRoutes.HOME,
+      initialRoute: AppRoutes.LOGIN,
     );
   }
 }
