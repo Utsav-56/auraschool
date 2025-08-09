@@ -166,10 +166,21 @@ class _CalendarPageState extends State<CalendarPage>
           calendarFormat: _calendarFormat,
           eventLoader: _getEventsForDay,
           startingDayOfWeek: StartingDayOfWeek.sunday,
+          weekendDays: [DateTime.saturday],
+          daysOfWeekStyle: const DaysOfWeekStyle(
+            weekdayStyle: TextStyle(color: Colors.black),
+            weekendStyle: TextStyle(color: Colors.red),
+          ),
           selectedDayPredicate: (day) => isSameDay(_selectedDay, day),
           calendarStyle: CalendarStyle(
-            outsideDaysVisible: false,
+            outsideDaysVisible: true,
+
+            defaultTextStyle: TextStyle(
+              color: Colors.grey[900],
+              fontWeight: FontWeight.w500,
+            ),
             weekendTextStyle: const TextStyle(color: Colors.red),
+
             holidayTextStyle: const TextStyle(color: Colors.red),
             selectedDecoration: BoxDecoration(
               color: Colors.blueAccent,

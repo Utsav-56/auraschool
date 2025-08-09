@@ -602,6 +602,7 @@ class _AcademicDetailsPageState extends State<AcademicDetailsPage>
                         Text(
                           subject.name,
                           style: const TextStyle(
+                            color: BLACK_COLOR,
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
                           ),

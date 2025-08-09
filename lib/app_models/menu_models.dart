@@ -45,7 +45,7 @@ class MenuItems {
     MenuItems(
       icon: FontAwesomeIcons.book,
       label: "Library",
-      onClick: () => print("Library clicked"),
+      onClick: () => Get.toNamed(AppRoutes.LIBRARY),
     ),
     MenuItems(
       icon: FontAwesomeIcons.video,
